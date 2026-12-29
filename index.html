@@ -7,14 +7,15 @@
 <title>Devisree & Prem | Wedding Invitation</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --green: #102d24;
-  --deep: #081c17;
-  --gold: #c5a46b;
+  --deep: #081b16;
+  --gold: #c7a66d;
   --ivory: #f7f0df;
+  --wood: #422716;
 }
 
 * {
@@ -31,7 +32,7 @@ html {
 body {
   background: var(--deep);
   color: var(--ivory);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Lora', serif;
   text-align: center;
 }
 
@@ -41,35 +42,40 @@ body {
   padding: 45px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  scroll-snap-align: start;
+  justify-content: center;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid rgba(197,164,107,.35);
+  scroll-snap-align: start;
+  border-bottom: 1px solid rgba(199,166,109,.3);
 }
 
 h1, h2, h3 {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+h1, h2 {
   color: var(--gold);
 }
 
 h1 {
-  font-size: clamp(26px, 7vw, 39px);
+  font-size: clamp(32px, 8vw, 48px);
 }
 
 h2 {
-  font-size: clamp(22px, 6vw, 30px);
+  font-size: clamp(29px, 7vw, 38px);
   margin-bottom: 20px;
 }
 
 p {
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.8;
 }
 
 .gold-line {
-  width: 100px;
+  width: 90px;
   height: 1px;
   background: var(--gold);
   margin: 20px auto;
@@ -79,186 +85,263 @@ p {
 
 #entrance {
   background:
-    radial-gradient(ellipse at center, #234437 0%, #102d24 55%, #081c17 100%);
-  perspective: 1200px;
+    radial-gradient(ellipse at center, #25483a, #102d24 65%, #081b16);
+  perspective: 1300px;
 }
 
 .entrance-heading {
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 
 .entrance-heading p {
-  font-size: 18px;
-  letter-spacing: 3px;
-  color: var(--ivory);
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
-/* ARCHED UPSIDE-DOWN U DOOR FRAME */
+/* ARCHED DOOR FRAME */
 
 .arch-frame {
   width: min(86vw, 370px);
-  height: min(67vh, 570px);
+  height: min(64vh, 540px);
   min-height: 390px;
-  position: relative;
   padding: 10px;
-  background: linear-gradient(135deg, #e0c58e, #76532a, #d8b875);
+  position: relative;
+  background: linear-gradient(135deg, #e4ca94, #76532d, #d5b474);
   border-radius: 50% 50% 0 0 / 23% 23% 0 0;
-  box-shadow: 0 0 30px rgba(0,0,0,.6);
+  box-shadow: 0 0 35px rgba(0,0,0,.65);
 }
 
 .arch-inner {
-  width: 100%;
   height: 100%;
-  overflow: hidden;
+  width: 100%;
   position: relative;
-  border: 2px solid #382518;
+  overflow: hidden;
+  border: 2px solid #9d7948;
   border-radius: 50% 50% 0 0 / 23% 23% 0 0;
-  background: #24170e;
+  background:
+    radial-gradient(ellipse at center, #d5bd8c, #8a6b40);
 }
 
-/* TWO DOOR PANELS */
+/* NAMES AND GANAPATHY BEHIND DOORS */
+
+.reveal-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 12px 15px;
+  opacity: 0;
+  transform: scale(.96);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  background: radial-gradient(ellipse, #f7f0df, #dfc99d);
+  color: #173329;
+}
+
+.reveal-content.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ganapathy {
+  width: 105px;
+  height: 105px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.couple-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 8vw, 43px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #735329;
+  letter-spacing: 1px;
+}
+
+.ampersand {
+  font-size: 25px;
+  margin: 5px 0;
+  color: #987343;
+}
+
+.reveal-subtitle {
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+  color: #72532e;
+}
+
+/* DOORS */
 
 .doors {
   position: absolute;
   inset: 0;
   display: flex;
+  z-index: 3;
   transform-style: preserve-3d;
-  z-index: 2;
 }
 
 .door {
   width: 50%;
   height: 100%;
   position: relative;
+  overflow: hidden;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(0,0,0,.13) 0px,
-      transparent 8px,
-      rgba(255,255,255,.04) 15px
+      rgba(0,0,0,.15) 0px,
+      transparent 5px,
+      rgba(255,255,255,.04) 12px,
+      transparent 18px
     ),
-    linear-gradient(90deg, #28160d, #704321, #3b2415);
-  border: 3px solid #9c7440;
+    linear-gradient(90deg, #28160d, #684124, #382115);
+  border: 3px solid #b38b50;
   transition: transform 2s cubic-bezier(.7,0,.2,1);
-  overflow: hidden;
+  backface-visibility: visible;
 }
 
 .door.left {
   transform-origin: left center;
-  border-right: 2px solid #b89559;
+  border-right: 2px solid #c9a66c;
 }
 
 .door.right {
   transform-origin: right center;
-  border-left: 2px solid #b89559;
+  border-left: 2px solid #c9a66c;
 }
 
 .doors.open .left {
-  transform: rotateY(-105deg);
+  transform: rotateY(-108deg);
 }
 
 .doors.open .right {
-  transform: rotateY(105deg);
+  transform: rotateY(108deg);
 }
 
-.door-decoration {
+/* CARVED WOODEN PANELS */
+
+.carved-border {
   position: absolute;
-  inset: 13% 12%;
-  border: 2px solid #c39b58;
-  border-radius: 48% 48% 5px 5px;
-  box-shadow: inset 0 0 15px rgba(0,0,0,.6);
+  inset: 12px 9px;
+  border: 2px solid #c59b5b;
+  border-radius: 48% 48% 4px 4px;
+  box-shadow: inset 0 0 18px rgba(0,0,0,.7);
 }
 
-.door-decoration::before {
+.carved-border::before {
   content: "";
   position: absolute;
-  inset: 10px;
-  border: 1px solid #b58a4c;
+  inset: 8px;
+  border: 1px solid #d0aa70;
   border-radius: 48% 48% 3px 3px;
 }
 
-.carving {
+.carved-border::after {
+  content: "❧  ❦  ❧";
   position: absolute;
-  top: 37%;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  color: #d0aa70;
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.carving-top {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  width: 100%;
+  color: #d6b579;
+  font-size: 24px;
+  text-align: center;
+}
+
+.carving-middle {
+  position: absolute;
+  top: 43%;
   left: 0;
   width: 100%;
   text-align: center;
-  color: #d4b16f;
-  font-size: 35px;
+  color: #d6b579;
+  font-size: 34px;
   text-shadow: 0 2px 5px #000;
+}
+
+.carving-bottom {
+  position: absolute;
+  bottom: 15%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #d6b579;
+  font-size: 22px;
 }
 
 .door-handle {
   position: absolute;
   top: 53%;
-  width: 12px;
-  height: 35px;
-  background: linear-gradient(90deg, #8b632b, #f1d18a, #9b702f);
+  width: 11px;
+  height: 38px;
   border-radius: 8px;
+  background: linear-gradient(90deg, #8d642d, #f0d18a, #8d642d);
+  box-shadow: 0 0 5px #000;
 }
 
 .left .door-handle {
-  right: 12px;
+  right: 10px;
 }
 
 .right .door-handle {
-  left: 12px;
+  left: 10px;
 }
 
 .door-instruction {
   margin-top: 22px;
-  font-size: 18px;
+  font-size: 17px;
   color: var(--gold);
   letter-spacing: 1px;
 }
 
-.music-control {
-  margin-top: 15px;
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 9px 18px;
-  border-radius: 25px;
-  font-family: inherit;
-  font-size: 17px;
-  cursor: pointer;
-}
-
-/* COUPLE SCREEN */
+/* COUPLE INTRODUCTION */
 
 #couple {
-  background: linear-gradient(145deg, #102d24, #193b2e, #081c17);
+  background: linear-gradient(145deg, #102d24, #193b2e, #081b16);
 }
 
-.names {
-  font-size: clamp(30px, 8vw, 43px);
-  line-height: 1.6;
+#couple .couple-name {
+  font-size: clamp(34px, 9vw, 48px);
+  color: var(--gold);
 }
 
-.ampersand {
-  font-size: 28px;
+#couple .ampersand {
   color: var(--ivory);
 }
 
-/* COUNTDOWN AND DATE */
+/* COUNTDOWN */
 
 #date {
-  background: #f4eddd;
+  background: #f5efdf;
   color: #173329;
 }
 
 #date h2 {
-  color: #173329;
+  color: #735329;
 }
 
 #date p {
-  color: #3c453b;
+  color: #35463b;
 }
 
 .countdown {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 13px;
   width: 100%;
   max-width: 330px;
   margin: 25px auto;
@@ -266,86 +349,88 @@ p {
 
 .count-box {
   padding: 17px 8px;
-  border: 1px solid #b99b64;
   background: #fffaf0;
+  border: 1px solid #b99b64;
 }
 
 .count-box strong {
   display: block;
-  font-size: 30px;
+  font-size: 32px;
   color: #173329;
 }
 
 .count-box span {
-  font-size: 16px;
+  font-size: 15px;
   color: #80633b;
 }
 
 .wedding-date {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 25px;
-  color: #8b6937;
-  margin: 20px 0 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  font-weight: 600;
+  color: #80633b;
+  margin: 15px 0;
 }
 
 .wedding-time {
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 600;
 }
 
 /* VENUE */
 
 #venue {
-  background: linear-gradient(145deg, #102d24, #081c17);
+  background: linear-gradient(145deg, #102d24, #081b16);
 }
 
 .venue-name {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  line-height: 1.6;
   color: var(--gold);
-  font-size: 23px;
-  line-height: 1.7;
+  font-weight: 600;
 }
 
 .map-button, .form-button {
   display: inline-block;
-  margin-top: 22px;
+  margin-top: 20px;
   padding: 12px 25px;
   background: var(--gold);
   color: #10251d;
   text-decoration: none;
   border-radius: 3px;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
 }
 
 /* RSVP AND WISHES */
 
 #rsvp {
-  background: #f4eddd;
+  background: #f5efdf;
   color: #173329;
 }
 
 #rsvp h2 {
-  color: #173329;
+  color: #735329;
 }
 
 #rsvp p {
-  color: #3c453b;
+  color: #35463b;
 }
 
 .action-card {
   width: 100%;
   max-width: 340px;
-  padding: 24px 15px;
+  padding: 23px 15px;
   margin: 12px 0;
   border: 1px solid #b99b64;
   background: #fffaf0;
 }
 
 .action-card h3 {
-  font-size: 21px;
-  margin-bottom: 8px;
+  font-size: 25px;
   color: #80633b;
+  margin-bottom: 8px;
 }
 
 #rsvp .form-button {
@@ -353,23 +438,57 @@ p {
   color: #f7f0df;
 }
 
+/* THANK YOU */
+
+#thankyou {
+  background:
+    radial-gradient(ellipse at center, #234437, #102d24 65%, #081b16);
+}
+
+.thankyou-title {
+  font-size: clamp(38px, 10vw, 52px);
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.thankyou-names {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ivory);
+  font-size: 34px;
+  font-weight: 600;
+  margin-top: 25px;
+}
+
 /* FOOTER */
 
 footer {
-  padding: 30px 15px;
-  background: #081c17;
+  padding: 25px 15px;
+  background: #081b16;
   color: var(--gold);
-  font-size: 18px;
+  font-size: 15px;
+}
+
+@media (max-height: 650px) {
+  .arch-frame {
+    min-height: 330px;
+    height: 58vh;
+  }
+
+  .screen {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- MUSIC FILE -->
+<!-- MUSIC FILE: UPLOAD wedding-music.mp3 TO YOUR REPOSITORY -->
 <audio id="weddingMusic" src="wedding-music.mp3" loop preload="auto"></audio>
 
-<!-- SCREEN 1: DOORS -->
+<!-- SCREEN 1: ARCHED DOORS AND NAME REVEAL -->
+
 <section class="screen" id="entrance">
 
   <div class="entrance-heading">
@@ -379,20 +498,103 @@ footer {
   </div>
 
   <div class="arch-frame" id="doorArea">
+
     <div class="arch-inner">
+
+      <!-- CONTENT BEHIND THE DOORS -->
+
+      <div class="reveal-content" id="revealContent">
+
+        <!-- SIMPLE GANAPATHY OUTLINE -->
+        <svg class="ganapathy"
+             viewBox="0 0 120 120"
+             xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             stroke="#9b713d"
+             stroke-width="2.1"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-label="Ganapathy outline">
+
+          <!-- Crown -->
+          <path d="M43 31 L49 17 L60 25 L71 17 L77 31"/>
+          <path d="M43 31 Q60 38 77 31"/>
+          <path d="M48 25 L72 25"/>
+
+          <!-- Ears -->
+          <path d="M44 39 C28 29 20 43 27 58 C31 66 39 65 45 57"/>
+          <path d="M76 39 C92 29 100 43 93 58 C89 66 81 65 75 57"/>
+
+          <!-- Face -->
+          <path d="M43 35 Q60 27 77 35 Q84 52 73 64 Q60 76 47 64 Q36 52 43 35Z"/>
+
+          <!-- Eyes -->
+          <path d="M48 47 Q53 43 57 47"/>
+          <path d="M63 47 Q67 43 72 47"/>
+
+          <!-- Trunk -->
+          <path d="M59 53 C58 64 49 70 54 79 C59 88 73 82 69 73"/>
+          <path d="M60 57 Q65 64 62 70"/>
+
+          <!-- Tusks -->
+          <path d="M47 59 L42 66"/>
+          <path d="M73 59 L78 66"/>
+
+          <!-- Body -->
+          <path d="M43 72 Q30 78 31 94 Q60 105 89 94 Q90 78 77 72"/>
+          <path d="M43 76 Q60 88 77 76"/>
+
+          <!-- Arms -->
+          <path d="M38 78 Q24 73 19 85"/>
+          <path d="M82 78 Q96 73 101 85"/>
+
+          <!-- Hands -->
+          <path d="M19 85 Q24 91 31 87"/>
+          <path d="M101 85 Q96 91 89 87"/>
+
+          <!-- Seat -->
+          <path d="M25 99 Q60 109 95 99"/>
+          <path d="M35 105 Q60 112 85 105"/>
+
+          <!-- Decorative dots -->
+          <circle cx="60" cy="12" r="2"/>
+          <circle cx="33" cy="29" r="1.5"/>
+          <circle cx="87" cy="29" r="1.5"/>
+
+        </svg>
+
+        <div class="couple-name">Devisree</div>
+        <div class="ampersand">&</div>
+        <div class="couple-name">Prem</div>
+
+        <div class="reveal-subtitle">
+          WEDDING INVITATION
+        </div>
+
+      </div>
+
+      <!-- DOUBLE WOODEN DOORS -->
 
       <div class="doors" id="doors">
 
         <div class="door left">
-          <div class="door-decoration"></div>
-          <div class="carving">❀</div>
+
+          <div class="carved-border"></div>
+          <div class="carving-top">❧ ❀ ❧</div>
+          <div class="carving-middle">❋</div>
+          <div class="carving-bottom">❦ ❦</div>
           <div class="door-handle"></div>
+
         </div>
 
         <div class="door right">
-          <div class="door-decoration"></div>
-          <div class="carving">❀</div>
+
+          <div class="carved-border"></div>
+          <div class="carving-top">❧ ❀ ❧</div>
+          <div class="carving-middle">❋</div>
+          <div class="carving-bottom">❦ ❦</div>
           <div class="door-handle"></div>
+
         </div>
 
       </div>
@@ -404,24 +606,20 @@ footer {
     Tap the doors to open
   </p>
 
-  <button class="music-control" id="musicButton">
-    ♫ Play Music
-  </button>
-
 </section>
 
-<!-- SCREEN 2: COUPLE -->
+
+<!-- SCREEN 2: COUPLE INTRODUCTION -->
+
 <section class="screen" id="couple">
 
-  <p>JOYFULLY INVITE YOU TO CELEBRATE THE WEDDING OF</p>
+  <p>TOGETHER WITH OUR FAMILIES</p>
 
   <div class="gold-line"></div>
 
-  <h1 class="names">
-    Devisree
-    <div class="ampersand">&</div>
-    Prem
-  </h1>
+  <div class="couple-name">Devisree</div>
+  <div class="ampersand">&</div>
+  <div class="couple-name">Prem</div>
 
   <div class="gold-line"></div>
 
@@ -429,7 +627,9 @@ footer {
 
 </section>
 
-<!-- SCREEN 3: COUNTDOWN -->
+
+<!-- SCREEN 3: COUNTDOWN AND DATE -->
+
 <section class="screen" id="date">
 
   <h2>Save the Date</h2>
@@ -467,12 +667,16 @@ footer {
   <div class="gold-line"></div>
 
   <p class="wedding-time">
-    Muhurtham: 10:30 AM – 11:30 AM
+    Muhurtham
+    <br>
+    10:30 AM – 11:30 AM
   </p>
 
 </section>
 
+
 <!-- SCREEN 4: VENUE -->
+
 <section class="screen" id="venue">
 
   <h2>Wedding Venue</h2>
@@ -487,16 +691,18 @@ footer {
     Thrissur, Kerala.
   </p>
 
-  <a
-    class="map-button"
-    href="https://maps.app.goo.gl/CM7NKwYD4yjYzWrN9"
-    target="_blank">
+  <a class="map-button"
+     href="https://maps.app.goo.gl/CM7NKwYD4yjYzWrN9"
+     target="_blank"
+     rel="noopener">
     View Venue Location
   </a>
 
 </section>
 
+
 <!-- SCREEN 5: RSVP AND WISHES -->
+
 <section class="screen" id="rsvp">
 
   <h2>Be a Part of Our Celebration</h2>
@@ -504,87 +710,123 @@ footer {
   <div class="gold-line"></div>
 
   <div class="action-card">
+
     <h3>RSVP</h3>
+
     <p>Please let us know if you will be joining us.</p>
 
-    <a class="form-button" href="PASTE_GOOGLE_FORM_LINK_HERE" target="_blank">
+    <a class="form-button"
+       href="PASTE_RSVP_FORM_LINK_HERE"
+       target="_blank"
+       rel="noopener">
       Confirm Your Attendance
     </a>
+
   </div>
 
   <div class="action-card">
+
     <h3>Send Your Wishes</h3>
+
     <p>Share your love and blessings with us.</p>
 
-    <a class="form-button" href="PASTE_GOOGLE_FORM_LINK_HERE" target="_blank">
+    <a class="form-button"
+       href="PASTE_WISHES_FORM_LINK_HERE"
+       target="_blank"
+       rel="noopener">
       Send Your Wishes
     </a>
+
   </div>
 
 </section>
 
+
+<!-- SCREEN 6: THANK YOU -->
+
+<section class="screen" id="thankyou">
+
+  <p>WITH LOVE & GRATITUDE</p>
+
+  <div class="gold-line"></div>
+
+  <h1 class="thankyou-title">Thank You</h1>
+
+  <p>
+    Your presence, love and blessings
+    <br>
+    mean the world to us.
+  </p>
+
+  <p style="margin-top:20px; color:#d8bd88;">
+    We look forward to celebrating
+    <br>
+    this special day with you.
+  </p>
+
+  <div class="gold-line"></div>
+
+  <div class="thankyou-names">
+    Devisree & Prem
+  </div>
+
+  <p style="margin-top:15px; color:#c7a66d;">
+    07 February 2027
+  </p>
+
+</section>
+
+
 <footer>
-  <p>With Love,</p>
-  <h2>Devisree & Prem</h2>
-  <p>We look forward to celebrating with you!</p>
+  With love, Devisree & Prem
 </footer>
+
 
 <script>
 
-/* DOOR OPEN AND CLOSE */
+/* OPEN AND CLOSE DOORS + START MUSIC */
 
+const doorArea = document.getElementById("doorArea");
 const doors = document.getElementById("doors");
+const revealContent = document.getElementById("revealContent");
 const doorText = document.getElementById("doorText");
 const music = document.getElementById("weddingMusic");
-const musicButton = document.getElementById("musicButton");
 
 let isOpen = false;
 
-document.getElementById("doorArea").addEventListener("click", async () => {
+doorArea.addEventListener("click", async () => {
 
   isOpen = !isOpen;
+
   doors.classList.toggle("open", isOpen);
+  revealContent.classList.toggle("visible", isOpen);
 
   if (isOpen) {
+
     doorText.textContent = "Welcome! Scroll to explore";
 
     try {
       await music.play();
-      musicButton.textContent = "♫ Pause Music";
     } catch (error) {
-      musicButton.textContent = "♫ Play Music";
+      doorText.textContent =
+        "Doors opened. Music could not start automatically.";
     }
 
   } else {
+
     doorText.textContent = "Tap the doors to open";
+
+    /* Music continues when doors close */
+
   }
 
 });
 
-/* MUSIC PLAY / PAUSE */
-
-musicButton.addEventListener("click", async (event) => {
-
-  event.stopPropagation();
-
-  if (music.paused) {
-    try {
-      await music.play();
-      musicButton.textContent = "♫ Pause Music";
-    } catch (error) {
-      musicButton.textContent = "♫ Play Music";
-    }
-  } else {
-    music.pause();
-    musicButton.textContent = "♫ Play Music";
-  }
-
-});
 
 /* LIVE COUNTDOWN */
-/* Countdown targets the start of the wedding muhurtham */
 
-const weddingDate = new Date("2027-02-07T10:30:00+05:30").getTime();
+const weddingDate =
+  new Date("2027-02-07T10:30:00+05:30").getTime();
 
 function updateCountdown() {
 
@@ -592,17 +834,30 @@ function updateCountdown() {
   const difference = weddingDate - now;
 
   if (difference <= 0) {
+
     document.getElementById("days").textContent = "00";
     document.getElementById("hours").textContent = "00";
     document.getElementById("minutes").textContent = "00";
     document.getElementById("seconds").textContent = "00";
+
     return;
   }
 
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((difference / (1000 * 60)) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
 
   document.getElementById("days").textContent = days;
   document.getElementById("hours").textContent = hours;
