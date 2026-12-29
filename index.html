@@ -3,292 +3,380 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173b2b">
 <title>Devisree & Prem | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:#f6f0e2;color:#25432f;
- font-family:'Cormorant Garamond',serif;
- text-align:center;
+* { box-sizing: border-box; }
+
+:root {
+  --green: #173b2b;
+  --deep: #10271e;
+  --gold: #c6a365;
+  --lightgold: #f0d9a4;
+  --ivory: #fff8e9;
 }
-:root{
- --green:#173b2b;
- --deep:#10291e;
- --gold:#ad8747;
- --lightgold:#d8bd80;
- --ivory:#f6f0e2;
- --wood:#402315;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #31543e, #10271e 75%);
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+  overflow-x: hidden;
 }
-.hero{
- min-height:100svh;background:
- radial-gradient(ellipse at center,#31523b 0%,#173b2b 55%,#10271d 100%);
- display:flex;align-items:center;justify-content:center;
- padding:35px 15px;overflow:hidden;
+
+.page {
+  padding: 30px 14px 45px;
 }
-.entrance{
- width:min(92vw,420px);height:min(78svh,650px);
- min-height:490px;position:relative;
- perspective:1400px;
- border:8px solid var(--gold);
- outline:1px solid #e3c987;
- outline-offset:5px;
- box-shadow:0 20px 60px #0008;
- background:var(--ivory);
+
+.top-label {
+  color: var(--lightgold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 22px;
 }
-.entrance:before{
- content:"";position:absolute;inset:-17px;
- border:1px solid #d4b879;pointer-events:none;
+
+.intro {
+  color: var(--ivory);
+  font-size: 19px;
+  margin-bottom: 25px;
 }
-.arch{
- position:absolute;inset:0;
- background:
- linear-gradient(90deg,#c9b28a,#f4e8ca 12%,#f8f0df 50%,#e3d1ad 88%,#c5aa7b);
+
+.door-stage {
+  width: min(92vw, 390px);
+  height: min(72vh, 650px);
+  min-height: 460px;
+  position: relative;
+  margin: 0 auto;
+  perspective: 1800px;
+  border: 5px solid #8f6c37;
+  border-radius: 5px;
+  background: #0d2419;
+  box-shadow:
+    0 0 0 3px #d2b574,
+    0 18px 45px #0009;
+  overflow: hidden;
 }
-.arch:before{
- content:"";position:absolute;left:5%;right:5%;top:-1%;
- height:19%;border:9px solid #79552d;
- border-bottom:5px solid #a37c42;
- border-radius:50% 50% 0 0;
- background:linear-gradient(#d9c49a,#f5e9cc);
- box-shadow:inset 0 0 0 5px #f1e3c2;
+
+/* Invitation behind the doors */
+
+.invitation {
+  position: absolute;
+  inset: 0;
+  padding: 25px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--green);
+  background:
+    radial-gradient(circle, #fffdf5, #eadcb9);
+  border: 8px double var(--gold);
 }
-.pillar{
- position:absolute;top:15%;bottom:0;width:9%;
- background:linear-gradient(90deg,#8c673b,#e1c58c,#a77e46);
- border:2px solid #76532d;
+
+.invitation::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #b18a4d;
+  pointer-events: none;
 }
-.pillar.left{left:3%}
-.pillar.right{right:3%}
-.pillar:after{
- content:"";position:absolute;top:0;left:-30%;width:160%;height:15px;
- background:#a17a43;border:2px solid #73502a;
+
+.small-heading {
+  color: #92703d;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
 }
-.reveal{
- position:absolute;inset:19% 12% 5%;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- padding:15px;
- background:linear-gradient(145deg,#fff9e9,#f0e4c8);
- border:1px solid var(--gold);
- box-shadow:inset 0 0 0 5px #fff8e7,inset 0 0 0 6px #c4a366;
+
+.couple {
+  font-family: 'Great Vibes', cursive;
+  color: #87612c;
+  font-size: clamp(42px, 11vw, 60px);
+  line-height: 1.15;
+  margin: 5px 0;
 }
-.reveal:before,.reveal:after{
- content:"✧";color:var(--gold);font-size:25px;
- position:absolute;
+
+.ornament {
+  color: #a98242;
+  font-size: 24px;
 }
-.reveal:before{top:12px}
-.reveal:after{bottom:12px}
-.eyebrow{
- font-family:Georgia,serif;font-size:10px;
- letter-spacing:3px;color:#92703c;
+
+.detail {
+  width: 100%;
+  padding: 8px 5px;
+  border-top: 1px solid #c6a365;
 }
-.reveal h1{
- font-family:'Playfair Display',serif;
- font-weight:500;font-size:clamp(29px,8vw,43px);
- color:var(--green);margin:12px 0;
+
+.detail-label {
+  color: #92703d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
-.amp{font-size:28px;color:var(--gold)}
-.rule{width:65px;height:1px;background:var(--gold);margin:15px auto}
-.reveal p{font-size:17px;line-height:1.5;color:#695331}
-.door{
- position:absolute;top:0;bottom:0;width:50%;z-index:5;
- transform-style:preserve-3d;
- transition:transform 2.2s cubic-bezier(.7,0,.2,1);
- background:
- repeating-linear-gradient(90deg,transparent 0 28px,#170b061c 29px 31px),
- linear-gradient(90deg,#28150d 0%,#603a21 25%,#754729 50%,#482719 100%);
- border:5px solid #9d753b;
- box-shadow:inset 0 0 0 5px #30190e,inset 0 0 0 8px #b58b4a;
+
+.detail-value {
+  color: #173b2b;
+  font-size: clamp(19px, 5vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 5px;
 }
-.door:before{
- content:"";position:absolute;inset:7%;
- border:2px solid #c19b58;
- box-shadow:inset 0 0 0 5px #3a2012,inset 0 0 0 7px #a77b3e;
+
+.venue-name {
+  font-size: clamp(21px, 5.5vw, 27px);
 }
-.door:after{
- content:"❧";position:absolute;top:37%;left:30%;
- color:#d0a95f;font-size:46px;
- text-shadow:0 2px 4px #1a0e07;
+
+.address {
+  color: #4b4b35;
+  font-size: 17px;
+  margin-top: 4px;
 }
-.left{left:0;transform-origin:left center}
-.right{right:0;transform-origin:right center}
-.entrance.open .left{transform:rotateY(-112deg)}
-.entrance.open .right{transform:rotateY(112deg)}
-.handle{
- position:absolute;top:51%;width:12px;height:12px;
- border-radius:50%;background:#e1bd70;
- box-shadow:0 0 0 3px #785125,0 2px 7px #000;
+
+.map-link {
+  display: inline-block;
+  margin-top: 7px;
+  color: #805c28;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: underline;
 }
-.left .handle{right:10px}
-.right .handle{left:10px}
-.open-button{
- position:absolute;z-index:10;bottom:7%;left:50%;
- transform:translateX(-50%);
- background:linear-gradient(#c6a05b,#997039);
- color:#fff9e8;border:1px solid #f0d89d;
- padding:14px 19px;white-space:nowrap;
- font-family:Georgia,serif;font-size:11px;
- letter-spacing:2px;cursor:pointer;
- box-shadow:0 4px 12px #0005;
+
+/* Double wooden doors */
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 5;
+  background-color: #482514;
+  background-image:
+    linear-gradient(90deg, #0006, transparent 15%, #ffffff13 50%, #0005),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/WLA_haa_Carved_Wooden_Doors_South_India_ca_18th_century.jpg");
+  background-size: 100% 100%, 200% 100%;
+  background-repeat: no-repeat;
+  border: 5px solid #815729;
+  box-shadow: inset 0 0 18px #000b;
+  transition: transform 2s cubic-bezier(.65,0,.25,1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
 }
-.entrance.open .open-button{display:none}
-.hint{
- color:#ead9ae;font-size:14px;letter-spacing:2px;
- margin:28px 0 0;
+
+.door.left {
+  left: 0;
+  transform-origin: left center;
+  background-position: center, left center;
+  border-right: 2px solid #d2ae70;
 }
-section{padding:65px 22px}
-.section-label{
- font-size:12px;letter-spacing:3px;color:#98753f;
+
+.door.right {
+  right: 0;
+  transform-origin: right center;
+  background-position: center, right center;
+  border-left: 2px solid #d2ae70;
 }
-h2{
- font-family:'Playfair Display',serif;
- font-weight:500;font-size:30px;color:var(--green);
- margin:12px 0;
+
+.door::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px solid #d0aa68;
+  box-shadow: inset 0 0 10px #0009;
+  pointer-events: none;
 }
-.gold-line{
- width:65px;height:1px;background:var(--gold);
- margin:20px auto;
+
+/* Antique brass centre handles */
+
+.handle {
+  position: absolute;
+  top: 48%;
+  width: 15px;
+  height: 46px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg, #70451c, #f0d18b, #80501f
+  );
+  box-shadow: 0 2px 7px #000b;
 }
-.intro{background:var(--ivory)}
-.intro p,.details p{
- font-size:19px;line-height:1.7;color:#655337;
+
+.left .handle { right: 9px; }
+.right .handle { left: 9px; }
+
+/* Open animation */
+
+.door-stage.open .left {
+  transform: rotateY(-112deg);
 }
-.details{
- background:#173b2b;color:var(--ivory);
+
+.door-stage.open .right {
+  transform: rotateY(112deg);
 }
-.details h2{color:#e6ce99}
-.details .section-label{color:#d4b879}
-.details .gold-line{background:#d4b879}
-.date{
- font-family:'Playfair Display',serif;
- color:#f0d99f;font-size:27px!important;
+
+/* Controls */
+
+.controls {
+  margin: 27px auto 0;
 }
-.time{color:#f4e6c8!important;font-size:20px!important}
-.detail-card{
- max-width:440px;margin:28px auto 0;
- padding:28px 20px;
- border:1px solid #b18a4c;
- outline:1px solid #b18a4c;
- outline-offset:5px;
+
+.action-button {
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #e8ce94, #a77c3d);
+  color: #172b20;
+  border: 1px solid #f4dfb1;
+  border-radius: 3px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #0005;
 }
-.venue{background:#f8f2e5}
-.venue-card{
- max-width:450px;margin:25px auto;
- padding:30px 20px;
- border:1px solid #c2a36b;
- background:#fffaf0;
+
+.action-button:active {
+  transform: scale(.97);
 }
-.venue-card h3{
- font-family:'Playfair Display',serif;
- font-size:24px;font-weight:500;color:var(--green);
+
+.instruction {
+  color: #e6d2a8;
+  font-size: 16px;
+  margin-top: 12px;
 }
-.map-link{
- display:inline-block;margin-top:15px;
- padding:12px 23px;background:var(--green);
- color:#fff2d3;text-decoration:none;
- font-family:Georgia,serif;font-size:13px;
- letter-spacing:1px;
+
+.footer {
+  color: #c9b78f;
+  font-size: 13px;
+  margin-top: 30px;
 }
-footer{
- background:#10291e;color:#e5cf9c;
- padding:35px 15px;
- font-size:18px;
+
+@media(max-height: 650px) {
+  .door-stage {
+    height: 470px;
+  }
 }
-footer p{margin:8px}
-@media(max-height:600px){
- .entrance{min-height:430px}
-}
-@media(prefers-reduced-motion:reduce){
- .door{transition:none}
+
+@media(prefers-reduced-motion: reduce) {
+  .door { transition-duration: .3s; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="hero">
- <div>
-  <div class="entrance" id="entrance">
-   <div class="arch"></div>
-   <div class="pillar left"></div>
-   <div class="pillar right"></div>
+<main class="page">
 
-   <div class="reveal">
-    <div class="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</div>
-    <div class="rule"></div>
-    <div class="section-label">THE WEDDING OF</div>
-    <h1>Devisree</h1>
-    <div class="amp">&</div>
-    <h1>Prem</h1>
-    <div class="rule"></div>
-    <p>Two hearts, one beautiful journey.<br>
-    We invite you to celebrate with us.</p>
-   </div>
+  <div class="top-label">A CELEBRATION OF LOVE</div>
 
-   <div class="door left"><div class="handle"></div></div>
-   <div class="door right"><div class="handle"></div></div>
-
-   <button class="open-button" onclick="openDoors()">
-    OPEN THE INVITATION
-   </button>
+  <div class="intro">
+    You are cordially invited to our wedding
   </div>
-  <p class="hint">A CELEBRATION OF LOVE & TOGETHERNESS</p>
- </div>
-</header>
 
-<section class="intro">
- <div class="section-label">SAVE THE DATE</div>
- <div class="gold-line"></div>
- <h2>A New Beginning</h2>
- <p>With the love and blessings of our families,<br>
- we request the pleasure of your presence<br>
- as we begin our journey together.</p>
-</section>
+  <section class="door-stage" id="doorStage"
+    aria-label="Interactive wedding invitation doors">
 
-<section class="details">
- <div class="section-label">JOIN US FOR OUR WEDDING</div>
- <div class="gold-line"></div>
- <h2>Wedding Celebration</h2>
- <div class="detail-card">
-  <p class="date">07 February 2027</p>
-  <div class="gold-line"></div>
-  <p class="time">Between 10:30 AM & 11:30 AM</p>
-  <p>Sunday</p>
- </div>
-</section>
+    <div class="invitation">
 
-<section class="venue">
- <div class="section-label">CELEBRATE WITH US</div>
- <div class="gold-line"></div>
- <h2>Venue</h2>
- <div class="venue-card">
-  <h3>Poornima Auditorium</h3>
-  <div class="gold-line"></div>
-  <p>East Nada, Guruvayoor Temple,<br>
-  Thrissur, Kerala</p>
-  <a class="map-link"
-  href="https://www.google.com/maps/search/?api=1&query=Poornima+Auditorium+East+Nada+Guruvayoor"
-  target="_blank" rel="noopener">
-   VIEW LOCATION
-  </a>
- </div>
-</section>
+      <div class="small-heading">WITH LOVE AND BLESSINGS</div>
 
-<footer>
- <p>With love and blessings</p>
- <p>Devisree & Prem</p>
- <p>We look forward to celebrating with you.</p>
-</footer>
+      <div class="ornament">❧ ❦ ❧</div>
+
+      <div class="couple">Devisree & Prem</div>
+
+      <div class="small-heading">
+        REQUEST THE PLEASURE OF YOUR COMPANY
+      </div>
+
+      <div class="ornament">✧</div>
+
+      <div class="detail">
+        <div class="detail-label">WEDDING DATE</div>
+        <div class="detail-value">07 February 2027</div>
+        <div class="address">Sunday</div>
+      </div>
+
+      <div class="detail">
+        <div class="detail-label">WEDDING TIME</div>
+        <div class="detail-value">10:30 AM – 11:30 AM</div>
+      </div>
+
+      <div class="detail">
+        <div class="detail-label">WEDDING VENUE</div>
+        <div class="detail-value venue-name">
+          Poornima Auditorium
+        </div>
+        <div class="address">
+          Guruvayoor Temple,<br>
+          Thrissur, Kerala
+        </div>
+
+        <a class="map-link"
+          href="https://www.google.com/maps/search/?api=1&query=Poornima+Auditorium+Guruvayoor+Temple+Thrissur"
+          target="_blank" rel="noopener">
+          VIEW LOCATION ↗
+        </a>
+      </div>
+
+      <div class="ornament">❧ ❦ ❧</div>
+
+    </div>
+
+    <div class="door left">
+      <span class="handle"></span>
+    </div>
+
+    <div class="door right">
+      <span class="handle"></span>
+    </div>
+
+  </section>
+
+  <div class="controls">
+    <button class="action-button"
+      id="doorButton"
+      type="button"
+      aria-expanded="false"
+      onclick="toggleDoors()">
+      OPEN INVITATION
+    </button>
+
+    <div class="instruction" id="instruction">
+      Open the doors to discover our invitation
+    </div>
+  </div>
+
+  <div class="footer">
+    With love, Devisree & Prem
+  </div>
+
+</main>
 
 <script>
-function openDoors(){
- document.getElementById('entrance').classList.add('open');
+function toggleDoors() {
+  const stage = document.getElementById("doorStage");
+  const button = document.getElementById("doorButton");
+  const instruction = document.getElementById("instruction");
+
+  const isOpen = stage.classList.toggle("open");
+
+  button.textContent = isOpen
+    ? "CLOSE INVITATION"
+    : "OPEN INVITATION";
+
+  button.setAttribute("aria-expanded", String(isOpen));
+
+  instruction.textContent = isOpen
+    ? "Close the doors to see the entrance again"
+    : "Open the doors to discover our invitation";
 }
 </script>
 
