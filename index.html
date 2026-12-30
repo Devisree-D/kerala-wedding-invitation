@@ -11,10 +11,11 @@
 
 <style>
 :root {
-  --green: #102d24;
-  --deep: #081b16;
-  --gold: #c7a66d;
-  --ivory: #f7f0df;
+  --cream: #F7F0DF;
+  --maroon: #8B2635;
+  --deep-maroon: #6D202D;
+  --gold: #A77B3E;
+  --border: #B99B64;
   --wood: #422716;
 }
 
@@ -30,8 +31,8 @@ html {
 }
 
 body {
-  background: var(--deep);
-  color: var(--ivory);
+  background: var(--cream);
+  color: var(--maroon);
   font-family: 'Lora', serif;
   text-align: center;
 }
@@ -47,31 +48,28 @@ body {
   position: relative;
   overflow: hidden;
   scroll-snap-align: start;
-  border-bottom: 1px solid rgba(199,166,109,.3);
+  border-bottom: 1px solid rgba(167,123,62,.4);
+  background: var(--cream);
 }
 
-h1, h2, h3 {
+h1,h2,h3 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
   letter-spacing: 1px;
+  color: var(--maroon);
 }
 
-h1, h2 {
-  color: var(--gold);
-}
-
-h1 {
-  font-size: clamp(32px, 8vw, 48px);
-}
+h1 { font-size: clamp(34px,8vw,48px); }
 
 h2 {
-  font-size: clamp(29px, 7vw, 38px);
+  font-size: clamp(29px,7vw,38px);
   margin-bottom: 20px;
 }
 
 p {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
+  color: var(--maroon);
 }
 
 .gold-line {
@@ -81,12 +79,11 @@ p {
   margin: 20px auto;
 }
 
-/* FIRST SCREEN */
+/* ENTRANCE */
 
 #entrance {
-  background:
-    radial-gradient(ellipse at center, #25483a, #102d24 65%, #081b16);
-  perspective: 1300px;
+  background: var(--cream);
+  perspective: 1500px;
 }
 
 .entrance-heading {
@@ -94,22 +91,22 @@ p {
 }
 
 .entrance-heading p {
-  color: var(--gold);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 2px;
+  color: var(--maroon);
 }
 
-/* ARCHED DOOR FRAME */
+/* ARCH */
 
 .arch-frame {
-  width: min(86vw, 370px);
-  height: min(64vh, 540px);
+  width: min(88vw,370px);
+  height: min(64vh,540px);
   min-height: 390px;
-  padding: 10px;
+  padding: 9px;
   position: relative;
-  background: linear-gradient(135deg, #e4ca94, #76532d, #d5b474);
+  background: linear-gradient(135deg,#e5cb91,#8a6336,#d6b578);
   border-radius: 50% 50% 0 0 / 23% 23% 0 0;
-  box-shadow: 0 0 35px rgba(0,0,0,.65);
+  box-shadow: 0 12px 30px rgba(65,39,20,.28);
 }
 
 .arch-inner {
@@ -117,13 +114,12 @@ p {
   width: 100%;
   position: relative;
   overflow: hidden;
-  border: 2px solid #9d7948;
+  border: 2px solid var(--gold);
   border-radius: 50% 50% 0 0 / 23% 23% 0 0;
-  background:
-    radial-gradient(ellipse at center, #d5bd8c, #8a6b40);
+  background: var(--cream);
 }
 
-/* NAMES AND GANAPATHY BEHIND DOORS */
+/* REVEAL AREA */
 
 .reveal-content {
   position: absolute;
@@ -133,12 +129,12 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 30px 12px 15px;
+  padding: 35px 35px 55px;
   opacity: 0;
   transform: scale(.96);
-  transition: opacity 1.5s ease, transform 1.5s ease;
-  background: radial-gradient(ellipse, #f7f0df, #dfc99d);
-  color: #173329;
+  transition: opacity 1.2s ease,transform 1.2s ease;
+  background: radial-gradient(ellipse,#fffaf0,#ead9b8);
+  color: var(--maroon);
 }
 
 .reveal-content.visible {
@@ -147,35 +143,107 @@ p {
 }
 
 .ganapathy {
-  width: 105px;
-  height: 105px;
-  margin-bottom: 8px;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 10px;
   flex-shrink: 0;
 }
 
 .couple-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(30px, 8vw, 43px);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(30px,8vw,43px);
   font-weight: 600;
   line-height: 1.2;
-  color: #735329;
-  letter-spacing: 1px;
+  color: var(--maroon);
 }
 
 .ampersand {
   font-size: 25px;
   margin: 5px 0;
-  color: #987343;
+  color: var(--gold);
 }
 
 .reveal-subtitle {
-  font-size: 15px;
+  font-size: 12px;
   letter-spacing: 2px;
   margin-top: 15px;
-  color: #72532e;
+  color: var(--maroon);
 }
 
-/* DOORS */
+/* NILAVILAKKU - VISIBLE ONLY WHEN DOORS OPEN */
+
+.lamp {
+  position: absolute;
+  bottom: 24px;
+  width: 52px;
+  height: 105px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 2;
+}
+
+.lamp.left-lamp { left: 7px; }
+.lamp.right-lamp { right: 7px; }
+
+.reveal-content.visible .lamp {
+  opacity: 1;
+}
+
+.lamp-bowl {
+  position: absolute;
+  top: 13px;
+  left: 5px;
+  width: 42px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#f4d98d,#9c6728,#e4bd65);
+  border: 1px solid #8d622e;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+
+.lamp-stem {
+  position: absolute;
+  top: 25px;
+  left: 23px;
+  width: 7px;
+  height: 59px;
+  background: linear-gradient(90deg,#87551e,#f4d58a,#946027);
+  border-radius: 5px;
+}
+
+.lamp-base {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  width: 42px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#80501d,#e8c77b,#80501d);
+}
+
+.lamp-foot {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 32px;
+  height: 7px;
+  border-radius: 50%;
+  background: #946027;
+}
+
+.lamp-flame {
+  position: absolute;
+  top: -5px;
+  left: 20px;
+  width: 8px;
+  height: 15px;
+  background: #f4bd52;
+  border-radius: 70% 30% 60% 40%;
+  transform: rotate(12deg);
+  box-shadow: 0 0 8px rgba(255,174,40,.5);
+}
+
+/* DOUBLE DOORS */
 
 .doors {
   position: absolute;
@@ -183,6 +251,7 @@ p {
   display: flex;
   z-index: 3;
   transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .door {
@@ -190,43 +259,45 @@ p {
   height: 100%;
   position: relative;
   overflow: hidden;
+  pointer-events: auto;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(0,0,0,.15) 0px,
+      rgba(0,0,0,.22) 0px,
       transparent 5px,
-      rgba(255,255,255,.04) 12px,
-      transparent 18px
+      rgba(255,255,255,.05) 12px,
+      transparent 19px
     ),
-    linear-gradient(90deg, #28160d, #684124, #382115);
-  border: 3px solid #b38b50;
+    linear-gradient(90deg,#28150c,#684124,#382115);
+  border: 4px solid #a77b3e;
   transition: transform 2s cubic-bezier(.7,0,.2,1);
   backface-visibility: visible;
+  box-shadow: inset 0 0 25px rgba(0,0,0,.55);
 }
 
 .door.left {
   transform-origin: left center;
-  border-right: 2px solid #c9a66c;
+  border-right: 2px solid #d6b578;
 }
 
 .door.right {
   transform-origin: right center;
-  border-left: 2px solid #c9a66c;
+  border-left: 2px solid #d6b578;
 }
 
 .doors.open .left {
-  transform: rotateY(-108deg);
+  transform: rotateY(-112deg);
 }
 
 .doors.open .right {
-  transform: rotateY(108deg);
+  transform: rotateY(112deg);
 }
 
-/* CARVED WOODEN PANELS */
+/* CARVED PANEL DETAILS */
 
 .carved-border {
   position: absolute;
-  inset: 12px 9px;
+  inset: 12px 8px;
   border: 2px solid #c59b5b;
   border-radius: 48% 48% 4px 4px;
   box-shadow: inset 0 0 18px rgba(0,0,0,.7);
@@ -249,25 +320,20 @@ p {
   color: #d0aa70;
   text-align: center;
   font-size: 17px;
-  letter-spacing: 2px;
 }
 
 .carving-top {
   position: absolute;
   top: 12%;
-  left: 0;
   width: 100%;
   color: #d6b579;
   font-size: 24px;
-  text-align: center;
 }
 
 .carving-middle {
   position: absolute;
   top: 43%;
-  left: 0;
   width: 100%;
-  text-align: center;
   color: #d6b579;
   font-size: 34px;
   text-shadow: 0 2px 5px #000;
@@ -276,71 +342,69 @@ p {
 .carving-bottom {
   position: absolute;
   bottom: 15%;
-  left: 0;
   width: 100%;
-  text-align: center;
   color: #d6b579;
   font-size: 22px;
 }
 
-.door-handle {
+/* ANTIQUE BRASS RING HOLDERS */
+
+.ring-holder {
   position: absolute;
-  top: 53%;
-  width: 11px;
-  height: 38px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #8d642d, #f0d18a, #8d642d);
-  box-shadow: 0 0 5px #000;
+  top: 52%;
+  width: 31px;
+  height: 31px;
+  border: 5px solid #d7b46d;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 4px #000, inset 0 0 4px #000;
 }
 
-.left .door-handle {
-  right: 10px;
+.ring-holder::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 9px;
+  background: linear-gradient(135deg,#f0d18a,#8d642d);
+  border-radius: 3px;
+  top: -12px;
+  left: 5px;
 }
 
-.right .door-handle {
-  left: 10px;
-}
+.left .ring-holder { right: 5px; }
+.right .ring-holder { left: 5px; }
 
 .door-instruction {
   margin-top: 22px;
-  font-size: 17px;
-  color: var(--gold);
+  font-size: 16px;
+  color: var(--maroon);
   letter-spacing: 1px;
 }
 
-/* COUPLE INTRODUCTION */
+/* COUPLE PAGE */
 
 #couple {
-  background: linear-gradient(145deg, #102d24, #193b2e, #081b16);
+  background: var(--cream);
 }
 
 #couple .couple-name {
-  font-size: clamp(34px, 9vw, 48px);
-  color: var(--gold);
+  font-size: clamp(38px,9vw,50px);
+  color: var(--maroon);
 }
 
-#couple .ampersand {
-  color: var(--ivory);
-}
+#couple .ampersand { color: var(--gold); }
 
 /* COUNTDOWN */
 
 #date {
-  background: #f5efdf;
-  color: #173329;
+  background: var(--cream);
 }
 
-#date h2 {
-  color: #735329;
-}
-
-#date p {
-  color: #35463b;
-}
+#date h2 { color: var(--maroon); }
 
 .countdown {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2,1fr);
   gap: 13px;
   width: 100%;
   max-width: 330px;
@@ -350,72 +414,64 @@ p {
 .count-box {
   padding: 17px 8px;
   background: #fffaf0;
-  border: 1px solid #b99b64;
+  border: 1px solid var(--border);
 }
 
 .count-box strong {
   display: block;
   font-size: 32px;
-  color: #173329;
+  color: var(--maroon);
 }
 
 .count-box span {
-  font-size: 15px;
-  color: #80633b;
+  font-size: 14px;
+  color: var(--gold);
 }
 
 .wedding-date {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Cormorant Garamond',serif;
   font-size: 31px;
   font-weight: 600;
-  color: #80633b;
+  color: var(--maroon);
   margin: 15px 0;
 }
 
 .wedding-time {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
 }
 
 /* VENUE */
 
 #venue {
-  background: linear-gradient(145deg, #102d24, #081b16);
+  background: var(--cream);
 }
 
 .venue-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Cormorant Garamond',serif;
   font-size: 27px;
   line-height: 1.6;
-  color: var(--gold);
+  color: var(--maroon);
   font-weight: 600;
 }
 
-.map-button, .form-button {
+.map-button,.form-button {
   display: inline-block;
   margin-top: 20px;
   padding: 12px 25px;
-  background: var(--gold);
-  color: #10251d;
+  background: var(--maroon);
+  color: var(--cream);
   text-decoration: none;
+  border: 1px solid var(--gold);
   border-radius: 3px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 
-/* RSVP AND WISHES */
+/* RSVP */
 
 #rsvp {
-  background: #f5efdf;
-  color: #173329;
-}
-
-#rsvp h2 {
-  color: #735329;
-}
-
-#rsvp p {
-  color: #35463b;
+  background: var(--cream);
 }
 
 .action-card {
@@ -423,37 +479,33 @@ p {
   max-width: 340px;
   padding: 23px 15px;
   margin: 12px 0;
-  border: 1px solid #b99b64;
+  border: 1px solid var(--border);
   background: #fffaf0;
 }
 
 .action-card h3 {
   font-size: 25px;
-  color: #80633b;
+  color: var(--maroon);
   margin-bottom: 8px;
 }
 
-#rsvp .form-button {
-  background: #173329;
-  color: #f7f0df;
-}
+.action-card p { font-size: 15px; }
 
 /* THANK YOU */
 
 #thankyou {
-  background:
-    radial-gradient(ellipse at center, #234437, #102d24 65%, #081b16);
+  background: var(--cream);
 }
 
 .thankyou-title {
-  font-size: clamp(38px, 10vw, 52px);
-  color: var(--gold);
+  font-size: clamp(38px,10vw,52px);
+  color: var(--maroon);
   margin-bottom: 20px;
 }
 
 .thankyou-names {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--ivory);
+  font-family: 'Cormorant Garamond',serif;
+  color: var(--maroon);
   font-size: 34px;
   font-weight: 600;
   margin-top: 25px;
@@ -463,12 +515,38 @@ p {
 
 footer {
   padding: 25px 15px;
-  background: #081b16;
-  color: var(--gold);
-  font-size: 15px;
+  background: var(--cream);
+  color: var(--maroon);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
 }
 
-@media (max-height: 650px) {
+/* FLOATING MUSIC CONTROL */
+
+.music-control {
+  position: fixed;
+  right: 17px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--cream);
+  color: var(--maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+  cursor: pointer;
+}
+
+.music-control:active {
+  transform: scale(.94);
+}
+
+@media(max-height:650px) {
   .arch-frame {
     min-height: 330px;
     height: 58vh;
@@ -484,10 +562,15 @@ footer {
 
 <body>
 
-<!-- MUSIC FILE: UPLOAD wedding-music.mp3 TO YOUR REPOSITORY -->
-<audio id="weddingMusic" src="wedding-music.mp3" loop preload="auto"></audio>
+<audio id="weddingMusic" src="wedding-music.mp3"
+       loop preload="auto"></audio>
 
-<!-- SCREEN 1: ARCHED DOORS AND NAME REVEAL -->
+<button class="music-control" id="musicControl"
+        aria-label="Mute music" title="Mute or unmute music">
+  <span id="musicIcon">♫</span>
+</button>
+
+<!-- SCREEN 1: ENTRANCE -->
 
 <section class="screen" id="entrance">
 
@@ -501,11 +584,10 @@ footer {
 
     <div class="arch-inner">
 
-      <!-- CONTENT BEHIND THE DOORS -->
-
       <div class="reveal-content" id="revealContent">
 
-        <!-- SIMPLE GANAPATHY OUTLINE -->
+        <!-- GANAPATHY OUTLINE -->
+
         <svg class="ganapathy"
              viewBox="0 0 120 120"
              xmlns="http://www.w3.org/2000/svg"
@@ -513,88 +595,89 @@ footer {
              stroke="#9b713d"
              stroke-width="2.1"
              stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-label="Ganapathy outline">
+             stroke-linejoin="round">
 
-          <!-- Crown -->
           <path d="M43 31 L49 17 L60 25 L71 17 L77 31"/>
           <path d="M43 31 Q60 38 77 31"/>
           <path d="M48 25 L72 25"/>
 
-          <!-- Ears -->
           <path d="M44 39 C28 29 20 43 27 58 C31 66 39 65 45 57"/>
           <path d="M76 39 C92 29 100 43 93 58 C89 66 81 65 75 57"/>
 
-          <!-- Face -->
           <path d="M43 35 Q60 27 77 35 Q84 52 73 64 Q60 76 47 64 Q36 52 43 35Z"/>
 
-          <!-- Eyes -->
           <path d="M48 47 Q53 43 57 47"/>
           <path d="M63 47 Q67 43 72 47"/>
 
-          <!-- Trunk -->
           <path d="M59 53 C58 64 49 70 54 79 C59 88 73 82 69 73"/>
           <path d="M60 57 Q65 64 62 70"/>
 
-          <!-- Tusks -->
           <path d="M47 59 L42 66"/>
           <path d="M73 59 L78 66"/>
 
-          <!-- Body -->
           <path d="M43 72 Q30 78 31 94 Q60 105 89 94 Q90 78 77 72"/>
           <path d="M43 76 Q60 88 77 76"/>
 
-          <!-- Arms -->
           <path d="M38 78 Q24 73 19 85"/>
           <path d="M82 78 Q96 73 101 85"/>
 
-          <!-- Hands -->
           <path d="M19 85 Q24 91 31 87"/>
           <path d="M101 85 Q96 91 89 87"/>
 
-          <!-- Seat -->
           <path d="M25 99 Q60 109 95 99"/>
           <path d="M35 105 Q60 112 85 105"/>
 
-          <!-- Decorative dots -->
           <circle cx="60" cy="12" r="2"/>
           <circle cx="33" cy="29" r="1.5"/>
           <circle cx="87" cy="29" r="1.5"/>
-
         </svg>
 
         <div class="couple-name">Devisree</div>
         <div class="ampersand">&</div>
         <div class="couple-name">Prem</div>
 
-        <div class="reveal-subtitle">
-          WEDDING INVITATION
+        <div class="reveal-subtitle">WEDDING INVITATION</div>
+
+        <!-- NILAVILAKKU LEFT -->
+
+        <div class="lamp left-lamp">
+          <div class="lamp-flame"></div>
+          <div class="lamp-bowl"></div>
+          <div class="lamp-stem"></div>
+          <div class="lamp-base"></div>
+          <div class="lamp-foot"></div>
+        </div>
+
+        <!-- NILAVILAKKU RIGHT -->
+
+        <div class="lamp right-lamp">
+          <div class="lamp-flame"></div>
+          <div class="lamp-bowl"></div>
+          <div class="lamp-stem"></div>
+          <div class="lamp-base"></div>
+          <div class="lamp-foot"></div>
         </div>
 
       </div>
 
-      <!-- DOUBLE WOODEN DOORS -->
+      <!-- DOUBLE DOORS -->
 
       <div class="doors" id="doors">
 
         <div class="door left">
-
           <div class="carved-border"></div>
           <div class="carving-top">❧ ❀ ❧</div>
           <div class="carving-middle">❋</div>
           <div class="carving-bottom">❦ ❦</div>
-          <div class="door-handle"></div>
-
+          <div class="ring-holder"></div>
         </div>
 
         <div class="door right">
-
           <div class="carved-border"></div>
           <div class="carving-top">❧ ❀ ❧</div>
           <div class="carving-middle">❋</div>
           <div class="carving-bottom">❦ ❦</div>
-          <div class="door-handle"></div>
-
+          <div class="ring-holder"></div>
         </div>
 
       </div>
@@ -608,8 +691,7 @@ footer {
 
 </section>
 
-
-<!-- SCREEN 2: COUPLE INTRODUCTION -->
+<!-- SCREEN 2: COUPLE -->
 
 <section class="screen" id="couple">
 
@@ -627,8 +709,7 @@ footer {
 
 </section>
 
-
-<!-- SCREEN 3: COUNTDOWN AND DATE -->
+<!-- SCREEN 3: DATE -->
 
 <section class="screen" id="date">
 
@@ -674,7 +755,6 @@ footer {
 
 </section>
 
-
 <!-- SCREEN 4: VENUE -->
 
 <section class="screen" id="venue">
@@ -700,7 +780,6 @@ footer {
 
 </section>
 
-
 <!-- SCREEN 5: RSVP AND WISHES -->
 
 <section class="screen" id="rsvp">
@@ -716,7 +795,7 @@ footer {
     <p>Please let us know if you will be joining us.</p>
 
     <a class="form-button"
-       href="PASTE_RSVP_FORM_LINK_HERE"
+       href="https://forms.gle/y6YMUw168zRKmPzG8"
        target="_blank"
        rel="noopener">
       Confirm Your Attendance
@@ -731,7 +810,7 @@ footer {
     <p>Share your love and blessings with us.</p>
 
     <a class="form-button"
-       href="PASTE_WISHES_FORM_LINK_HERE"
+       href="https://forms.gle/6nK56z2WCn6ekTw4A"
        target="_blank"
        rel="noopener">
       Send Your Wishes
@@ -740,7 +819,6 @@ footer {
   </div>
 
 </section>
-
 
 <!-- SCREEN 6: THANK YOU -->
 
@@ -758,7 +836,7 @@ footer {
     mean the world to us.
   </p>
 
-  <p style="margin-top:20px; color:#d8bd88;">
+  <p style="margin-top:20px;">
     We look forward to celebrating
     <br>
     this special day with you.
@@ -770,60 +848,101 @@ footer {
     Devisree & Prem
   </div>
 
-  <p style="margin-top:15px; color:#c7a66d;">
+  <p style="margin-top:15px;">
     07 February 2027
   </p>
 
 </section>
 
-
 <footer>
   With love, Devisree & Prem
 </footer>
 
-
 <script>
 
-/* OPEN AND CLOSE DOORS + START MUSIC */
+/* DOORS AND MUSIC */
 
 const doorArea = document.getElementById("doorArea");
 const doors = document.getElementById("doors");
 const revealContent = document.getElementById("revealContent");
 const doorText = document.getElementById("doorText");
+
 const music = document.getElementById("weddingMusic");
+const musicControl = document.getElementById("musicControl");
+const musicIcon = document.getElementById("musicIcon");
 
 let isOpen = false;
+let musicStarted = false;
+let isMuted = false;
+
+function updateMusicIcon() {
+  if (isMuted || music.paused) {
+    musicIcon.textContent = "♪";
+    musicControl.setAttribute("aria-label","Play music");
+  } else {
+    musicIcon.textContent = "♫";
+    musicControl.setAttribute("aria-label","Mute music");
+  }
+}
 
 doorArea.addEventListener("click", async () => {
 
   isOpen = !isOpen;
 
-  doors.classList.toggle("open", isOpen);
-  revealContent.classList.toggle("visible", isOpen);
+  doors.classList.toggle("open",isOpen);
+  revealContent.classList.toggle("visible",isOpen);
 
   if (isOpen) {
 
     doorText.textContent = "Welcome! Scroll to explore";
 
-    try {
-      await music.play();
-    } catch (error) {
-      doorText.textContent =
-        "Doors opened. Music could not start automatically.";
+    if (!musicStarted) {
+      try {
+        music.muted = false;
+        await music.play();
+        musicStarted = true;
+        isMuted = false;
+      } catch(error) {
+        doorText.textContent =
+          "Welcome! Tap the music icon to play music.";
+      }
     }
 
   } else {
 
     doorText.textContent = "Tap the doors to open";
 
-    /* Music continues when doors close */
-
   }
+
+  updateMusicIcon();
 
 });
 
+/* MUSIC MUTE / UNMUTE */
 
-/* LIVE COUNTDOWN */
+musicControl.addEventListener("click", async (event) => {
+
+  event.stopPropagation();
+
+  if (music.paused) {
+    try {
+      music.muted = false;
+      await music.play();
+      musicStarted = true;
+      isMuted = false;
+    } catch(error) {
+      console.log("Music could not start.");
+    }
+  } else {
+    isMuted = !isMuted;
+    music.muted = isMuted;
+  }
+
+  updateMusicIcon();
+
+});
+
+/* COUNTDOWN */
 
 const weddingDate =
   new Date("2027-02-07T10:30:00+05:30").getTime();
@@ -867,7 +986,9 @@ function updateCountdown() {
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
+setInterval(updateCountdown,1000);
+
+updateMusicIcon();
 
 </script>
 
