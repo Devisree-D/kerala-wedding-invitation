@@ -728,6 +728,109 @@ footer {
 .doors.open .right {
   transform: rotateY(112deg);
 }
+  /* REALISTIC DOOR ENTRANCE */
+
+.arch-frame {
+  width: min(90vw, 340px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 941 / 1672;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: 0 8px 25px rgba(65,39,20,.25);
+}
+
+.arch-inner {
+  background: url("closed-doors.png")
+    center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  perspective: 1400px;
+}
+
+/* OPENED INVITATION */
+
+.reveal-content {
+  background: url("wedding-entrance.png")
+    center / 100% 100% no-repeat;
+  opacity: 0;
+  padding: 0;
+  transform: none;
+  transition: opacity .5s ease;
+}
+
+.reveal-content.visible {
+  opacity: 1;
+}
+
+.reveal-content > * {
+  display: none;
+}
+
+/* REALISTIC LEFT AND RIGHT DOOR PANELS */
+
+.doors {
+  position: absolute;
+  top: 12%;
+  left: 20%;
+  width: 60%;
+  height: 70%;
+  display: flex;
+  z-index: 3;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.door {
+  width: 50%;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+  background-image: url("closed-doors.png");
+  background-size: 333.333% 142.857%;
+  background-repeat: no-repeat;
+  transition: transform 2s ease;
+  backface-visibility: hidden;
+}
+
+.door.left {
+  background-position: 28.571% 70.588%;
+  transform-origin: left center;
+}
+
+.door.right {
+  background-position: 71.429% 70.588%;
+  transform-origin: right center;
+}
+
+/* Hide old CSS decorations */
+
+.door > * {
+  display: none;
+}
+
+/* Opening animation */
+
+.doors.open .left {
+  transform: rotateY(-110deg);
+}
+
+.doors.open .right {
+  transform: rotateY(110deg);
+}
+
+.doors.open .door {
+  pointer-events: none;
+}
+
+/* Mobile screen */
+
+@media (max-height: 800px) {
+  .arch-frame {
+    width: min(85vw, 270px);
+  }
+}
 </style>
 
 </head>
