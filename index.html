@@ -13,10 +13,8 @@
 :root {
   --cream: #F7F0DF;
   --maroon: #8B2635;
-  --deep-maroon: #6D202D;
   --gold: #A77B3E;
   --border: #B99B64;
-  --wood: #422716;
 }
 
 * {
@@ -36,149 +34,128 @@ body {
   font-family: 'Lora', serif;
   text-align: center;
   overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-
-.screen {
-  min-height: 78svh;
-  height: auto;
-  padding: clamp(34px, 6vh, 52px) 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  scroll-snap-align: start;
-  border-bottom: 1px solid rgba(167,123,62,.4);
-  background: var(--cream);
-}
-
-/* Keep content above decorative sketches */
-.screen > * {
-  position: relative;
-  z-index: 2;
 }
 
 h1, h2, h3 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
-  letter-spacing: 1px;
   color: var(--maroon);
 }
 
-h1 {
-  font-size: clamp(34px, 8vw, 48px);
-}
-
-h2 {
-  font-size: clamp(29px, 7vw, 38px);
-  margin-bottom: 10px;
-}
+h1 { font-size: clamp(34px, 8vw, 48px); }
+h2 { font-size: clamp(29px, 7vw, 38px); }
 
 p {
+  max-width: 340px;
   font-size: 16px;
   line-height: 1.65;
   color: var(--maroon);
-  max-width: 340px;
   overflow-wrap: break-word;
 }
 
 .gold-line {
-  width: 90px;
+  width: 85px;
   height: 1px;
   background: var(--gold);
   margin: 11px auto;
-  flex-shrink: 0;
 }
 
-/* =================================
-   CORNER DECORATIONS
-================================= */
+/* GENERAL SCREENS */
+
+.screen {
+  min-height: 78svh;
+  padding: 42px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  isolation: isolate;
+  background: var(--cream);
+  border-bottom: 1px solid rgba(167,123,62,.35);
+  scroll-snap-align: start;
+}
 
 .screen::before,
 .screen::after {
   content: "";
   position: absolute;
-  width: 76px;
-  height: 105px;
-  z-index: 0;
+  width: 65px;
+  height: 90px;
+  z-index: -1;
+  opacity: .14;
   pointer-events: none;
-  opacity: .17;
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160' fill='none' stroke='%238B2635' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 150 C35 125 20 100 55 80 S85 40 105 10'/%3E%3Cpath d='M28 128 C8 117 7 99 27 96 C43 94 42 112 28 128Z'/%3E%3Cpath d='M43 105 C65 108 76 92 63 80 C48 72 40 89 43 105Z'/%3E%3Cpath d='M62 78 C40 66 46 49 62 48 C78 49 80 65 62 78Z'/%3E%3Cpath d='M77 53 C93 54 103 42 93 31 C80 24 72 39 77 53Z'/%3E%3Cpath d='M24 125 C11 132 9 145 22 148 C34 148 36 135 24 125Z'/%3E%3Cpath d='M61 48 C51 38 54 25 64 23 C75 24 77 38 61 48Z'/%3E%3Ccircle cx='63' cy='15' r='5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160' fill='none' stroke='%238B2635' stroke-width='1.5'%3E%3Cpath d='M12 150 C35 125 20 100 55 80 S85 40 105 10'/%3E%3Cpath d='M28 128 C8 117 7 99 27 96 C43 94 42 112 28 128Z'/%3E%3Cpath d='M43 105 C65 108 76 92 63 80 C48 72 40 89 43 105Z'/%3E%3Cpath d='M62 78 C40 66 46 49 62 48 C78 49 80 65 62 78Z'/%3E%3Cpath d='M77 53 C93 54 103 42 93 31 C80 24 72 39 77 53Z'/%3E%3C/svg%3E");
 }
 
-.screen::before {
-  top: 9px;
-  left: 5px;
-}
-
+.screen::before { top: 8px; left: 5px; }
 .screen::after {
-  bottom: 9px;
+  bottom: 8px;
   right: 5px;
   transform: rotate(180deg);
 }
 
-/* =================================
-   ENTRANCE AND DOORS
-================================= */
+/* FIRST SCREEN */
 
 #entrance {
   min-height: 100svh;
   height: 100svh;
-  padding: 25px 18px;
+  padding: 18px 15px;
   gap: 0;
   justify-content: center;
-  background: var(--cream);
   perspective: 1500px;
+  overflow: hidden;
 }
 
 #entrance::before,
 #entrance::after {
-  width: 65px;
-  height: 90px;
-  opacity: .13;
+  width: 55px;
+  height: 78px;
+  opacity: .10;
 }
 
 .entrance-heading {
-  margin-bottom: 18px;
+  flex-shrink: 0;
+  margin-bottom: 14px;
 }
 
 .entrance-heading p {
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
+.entrance-heading h1 {
+  margin-top: 3px;
+}
+
 .arch-frame {
-  width: min(88vw, 370px);
-  height: min(64vh, 540px);
-  min-height: 390px;
-  padding: 9px;
   position: relative;
-  background: linear-gradient(135deg,#e5cb91,#8a6336,#d6b578);
-  border-radius: 50% 50% 0 0 / 23% 23% 0 0;
-  box-shadow: 0 12px 30px rgba(65,39,20,.28);
   flex-shrink: 0;
+  width: min(86vw, 340px);
+  height: min(61svh, 540px);
+  min-height: 340px;
+  padding: 7px;
+  background: linear-gradient(135deg,#e5cb91,#8a6336,#d6b578);
+  box-shadow: 0 12px 30px rgba(65,39,20,.28);
+  border-radius: 48% 48% 3px 3px / 17% 17% 3px 3px;
 }
 
 .arch-inner {
-  height: 100%;
   width: 100%;
+  height: 100%;
   position: relative;
   overflow: hidden;
-  border: none;
-  border-radius: 0;
-  background: url("wedding-entrance.png")
-    center / 100% 100% no-repeat;
-  perspective: 1400px;
+  border: 1px solid #8d6837;
+  border-radius: 47% 47% 2px 2px / 17% 17% 2px 2px;
+  perspective: 1500px;
+  background: var(--cream);
 }
 
-/* REVEAL */
+/* OPENED SCENE BACKGROUND */
 
 .reveal-content {
   position: absolute;
@@ -186,96 +163,110 @@ p {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 35px 35px 55px;
+  align-items: center;
   opacity: 0;
-  transform: scale(.96);
-  transition: opacity 1.2s ease, transform 1.2s ease;
-  background: radial-gradient(ellipse,#fffaf0,#ead9b8);
-  color: var(--maroon);
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+  background:
+    linear-gradient(rgba(247,240,223,.15),rgba(247,240,223,.15)),
+    url("wedding-entrance.png") center / cover no-repeat,
+    var(--cream);
 }
 
 .reveal-content.visible {
   opacity: 1;
-  transform: scale(1);
+  visibility: visible;
+}
+
+/* CENTRAL NAME PANEL */
+
+.name-panel {
+  width: 76%;
+  padding: 16px 8px 22px;
+  background: rgba(247,240,223,.94);
+  border: 1px solid rgba(167,123,62,.75);
+  box-shadow: 0 3px 15px rgba(65,39,20,.13);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
 }
 
 .ganapathy {
-  width: 90px;
-  height: 90px;
-  margin-bottom: 10px;
-  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 6px;
 }
 
 .couple-name {
   font-family: 'Cormorant Garamond',serif;
   font-size: clamp(30px,8vw,43px);
+  line-height: 1.12;
   font-weight: 600;
-  line-height: 1.2;
   color: var(--maroon);
 }
 
 .ampersand {
+  font-family: 'Cormorant Garamond',serif;
   font-size: 25px;
-  margin: 5px 0;
   color: var(--gold);
+  margin: 3px 0;
 }
 
 .reveal-subtitle {
-  font-size: 12px;
+  font-size: 9px;
   letter-spacing: 2px;
-  margin-top: 15px;
-  color: var(--maroon);
+  margin-top: 9px;
 }
 
-/* NILAVILAKKU */
+/* DECORATIVE BRASS LAMPS */
 
 .lamp {
   position: absolute;
-  bottom: 24px;
-  width: 52px;
-  height: 105px;
+  bottom: 12px;
+  width: 42px;
+  height: 92px;
+  z-index: 3;
   opacity: 0;
   transition: opacity 1.5s ease;
-  z-index: 2;
 }
-
-.lamp.left-lamp { left: 7px; }
-.lamp.right-lamp { right: 7px; }
 
 .reveal-content.visible .lamp {
   opacity: 1;
 }
 
+.left-lamp { left: 5px; }
+.right-lamp { right: 5px; }
+
 .lamp-bowl {
   position: absolute;
   top: 13px;
-  left: 5px;
-  width: 42px;
-  height: 15px;
+  left: 3px;
+  width: 36px;
+  height: 12px;
   border-radius: 50%;
   background: linear-gradient(180deg,#f4d98d,#9c6728,#e4bd65);
   border: 1px solid #8d622e;
-  box-shadow: 0 2px 5px rgba(0,0,0,.2);
 }
 
 .lamp-stem {
   position: absolute;
-  top: 25px;
-  left: 23px;
-  width: 7px;
-  height: 59px;
-  background: linear-gradient(90deg,#87551e,#f4d58a,#946027);
+  top: 23px;
+  left: 18px;
+  width: 6px;
+  height: 52px;
   border-radius: 5px;
+  background: linear-gradient(90deg,#87551e,#f4d58a,#946027);
 }
 
 .lamp-base {
   position: absolute;
   bottom: 5px;
-  left: 5px;
-  width: 42px;
-  height: 12px;
+  left: 3px;
+  width: 36px;
+  height: 11px;
   border-radius: 50%;
   background: linear-gradient(90deg,#80501d,#e8c77b,#80501d);
 }
@@ -283,22 +274,21 @@ p {
 .lamp-foot {
   position: absolute;
   bottom: 0;
-  left: 10px;
-  width: 32px;
-  height: 7px;
+  left: 8px;
+  width: 26px;
+  height: 6px;
   border-radius: 50%;
   background: #946027;
 }
 
 .lamp-flame {
   position: absolute;
-  top: -5px;
-  left: 20px;
-  width: 8px;
-  height: 15px;
+  top: -3px;
+  left: 17px;
+  width: 7px;
+  height: 13px;
   background: #f4bd52;
   border-radius: 70% 30% 60% 40%;
-  transform: rotate(12deg);
   box-shadow: 0 0 8px rgba(255,174,40,.5);
 }
 
@@ -307,10 +297,10 @@ p {
 .doors {
   position: absolute;
   inset: 0;
+  z-index: 5;
   display: flex;
-  z-index: 3;
-  pointer-events: none;
   transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .door {
@@ -319,12 +309,11 @@ p {
   position: relative;
   pointer-events: auto;
   background-image: url("closed-doors.png");
-  background-size: 200% 100%;
   background-repeat: no-repeat;
-  border: none;
-  box-shadow: none;
-  transition: transform 2s ease;
+  background-size: 200% 100%;
+  transition: transform 2s cubic-bezier(.7,0,.2,1);
   backface-visibility: hidden;
+  cursor: pointer;
 }
 
 .door.left {
@@ -337,10 +326,6 @@ p {
   transform-origin: right center;
 }
 
-.door > * {
-  display: none;
-}
-
 .doors.open .left {
   transform: rotateY(-110deg);
 }
@@ -349,115 +334,20 @@ p {
   transform: rotateY(110deg);
 }
 
-/* CARVED DETAILS */
-
-.carved-border {
-  position: absolute;
-  inset: 12px 8px;
-  border: 2px solid #c59b5b;
-  border-radius: 48% 48% 4px 4px;
-  box-shadow: inset 0 0 18px rgba(0,0,0,.7);
-}
-
-.carved-border::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #d0aa70;
-  border-radius: 48% 48% 3px 3px;
-}
-
-.carved-border::after {
-  content: "❧  ❦  ❧";
-  position: absolute;
-  top: 20%;
-  left: 0;
-  width: 100%;
-  color: #d0aa70;
-  text-align: center;
-  font-size: 17px;
-}
-
-.carving-top {
-  position: absolute;
-  top: 12%;
-  width: 100%;
-  color: #d6b579;
-  font-size: 24px;
-}
-
-.carving-middle {
-  position: absolute;
-  top: 43%;
-  width: 100%;
-  color: #d6b579;
-  font-size: 34px;
-  text-shadow: 0 2px 5px #000;
-}
-
-.carving-bottom {
-  position: absolute;
-  bottom: 15%;
-  width: 100%;
-  color: #d6b579;
-  font-size: 22px;
-}
-
-.ring-holder {
-  position: absolute;
-  top: 52%;
-  width: 31px;
-  height: 31px;
-  border: 5px solid #d7b46d;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: 0 0 4px #000, inset 0 0 4px #000;
-}
-
-.ring-holder::before {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 9px;
-  background: linear-gradient(135deg,#f0d18a,#8d642d);
-  border-radius: 3px;
-  top: -12px;
-  left: 5px;
-}
-
-.left .ring-holder { right: 5px; }
-.right .ring-holder { left: 5px; }
-
 .door-instruction {
-  margin-top: 17px;
-  font-size: 15px;
-  color: var(--maroon);
+  margin-top: 14px;
+  font-size: 13px;
   letter-spacing: 1px;
+  flex-shrink: 0;
 }
 
-/* =================================
-   COUPLE SCREEN
-================================= */
-
-#couple {
-  background: var(--cream);
-}
+/* COUPLE SCREEN */
 
 #couple .couple-name {
   font-size: clamp(38px,9vw,50px);
 }
 
-#couple .ampersand {
-  color: var(--gold);
-}
-
-/* =================================
-   COUNTDOWN SCREEN
-================================= */
-
-#date h2 {
-  color: var(--maroon);
-}
+/* COUNTDOWN */
 
 .countdown {
   display: grid;
@@ -489,7 +379,6 @@ p {
   font-family: 'Cormorant Garamond',serif;
   font-size: 30px;
   font-weight: 600;
-  color: var(--maroon);
   margin: 9px 0;
 }
 
@@ -498,19 +387,12 @@ p {
   font-weight: 600;
 }
 
-/* =================================
-   VENUE SCREEN
-================================= */
-
-#venue {
-  background: var(--cream);
-}
+/* VENUE */
 
 .venue-name {
   font-family: 'Cormorant Garamond',serif;
   font-size: 26px;
   line-height: 1.5;
-  color: var(--maroon);
   font-weight: 600;
 }
 
@@ -528,13 +410,7 @@ p {
   font-weight: 600;
 }
 
-/* =================================
-   RSVP SCREEN
-================================= */
-
-#rsvp {
-  background: var(--cream);
-}
+/* RSVP */
 
 .action-card {
   width: 100%;
@@ -547,7 +423,6 @@ p {
 
 .action-card h3 {
   font-size: 24px;
-  color: var(--maroon);
   margin-bottom: 6px;
 }
 
@@ -556,23 +431,15 @@ p {
   line-height: 1.5;
 }
 
-/* =================================
-   THANK YOU SCREEN
-================================= */
-
-#thankyou {
-  background: var(--cream);
-}
+/* THANK YOU */
 
 .thankyou-title {
   font-size: clamp(38px,10vw,52px);
-  color: var(--maroon);
   margin-bottom: 10px;
 }
 
 .thankyou-names {
   font-family: 'Cormorant Garamond',serif;
-  color: var(--maroon);
   font-size: 34px;
   font-weight: 600;
   margin-top: 18px;
@@ -583,12 +450,11 @@ p {
 footer {
   padding: 22px 15px;
   background: var(--cream);
-  color: var(--maroon);
   border-top: 1px solid var(--border);
   font-size: 14px;
 }
 
-/* MUSIC CONTROL */
+/* MUSIC BUTTON */
 
 .music-control {
   position: fixed;
@@ -609,59 +475,29 @@ footer {
   cursor: pointer;
 }
 
-.music-control:active {
-  transform: scale(.94);
-}
-
-/* =================================
-   MOBILE ADJUSTMENTS
-================================= */
+/* MOBILE */
 
 @media (max-width: 380px) {
-  .screen:not(#entrance) {
-    padding-left: 20px;
-    padding-right: 20px;
+  .arch-frame {
+    width: min(86vw, 310px);
   }
 
-  .screen::before,
-  .screen::after {
-    width: 55px;
-    height: 78px;
-    opacity: .13;
-  }
+  .venue-name { font-size: 23px; }
 
-  .venue-name {
-    font-size: 23px;
-  }
-
-  .action-card {
-    padding: 14px 10px;
-  }
+  .action-card { padding: 14px 10px; }
 }
 
-@media (max-height: 650px) {
-  #entrance {
-    padding-top: 18px;
-    padding-bottom: 18px;
-  }
+@media (max-height: 700px) {
+  .entrance-heading { margin-bottom: 8px; }
+  .entrance-heading h1 { font-size: 32px; }
 
   .arch-frame {
-    min-height: 320px;
-    height: 56vh;
+    height: 54svh;
+    min-height: 290px;
   }
 
-  .entrance-heading {
-    margin-bottom: 10px;
-  }
-
-  .screen:not(#entrance) {
-    min-height: 78svh;
-    padding-top: 30px;
-    padding-bottom: 30px;
-  }
+  .door-instruction { margin-top: 8px; }
 }
-
-/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -669,197 +505,16 @@ footer {
     scroll-snap-type: none;
   }
 
-  .door,
-  .reveal-content,
-  .lamp {
+  .door, .reveal-content, .lamp {
     transition: none;
   }
 }
-  /* REALISTIC WEDDING ENTRANCE */
-
-.reveal-content {
-  background: #F7F0DF url("wedding-entrance.png")
-    center center / 100% 100% no-repeat;
-
-  padding: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: scale(1);
-  transition: opacity 1.5s ease;
-}
-
-.reveal-content.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Image already contains names, Ganapathy and lamps */
-.reveal-content {
-  background: transparent;
-  padding: 25px 20px 65px;
-}
-
-.reveal-content .ganapathy {
-  display: block;
-  width: 76px;
-  height: 76px;
-}
-
-.reveal-content .couple-name {
-  display: block;
-  font-size: clamp(30px, 8vw, 42px);
-  line-height: 1.15;
-  margin: 0;
-}
-
-.reveal-content .ampersand {
-  display: block;
-  margin: 4px 0;
-}
-
-.reveal-content .reveal-subtitle {
-  display: block;
-    }
-/* Realistic entrance frame */
-.arch-frame {
-  width: min(88vw, 370px);
-  height: min(64vh, 540px);
-  padding: 8px;
-  background: linear-gradient(
-    135deg, #e5cb91, #8a6336, #d6b578
-  );
-  box-shadow: 0 12px 30px rgba(65,39,20,.28);
-}
-
-/* Smooth double-door opening */
-.doors {
-  perspective: 1500px;
-  transform-style: preserve-3d;
-}
-
-.door {
-  transition: transform 2s
-    cubic-bezier(.7,0,.2,1);
-}
-
-.doors.open .left {
-  transform: rotateY(-112deg);
-}
-
-.doors.open .right {
-  transform: rotateY(112deg);
-}
-  /* REALISTIC DOOR ENTRANCE */
-
-.arch-frame {
-  width: min(90vw, 340px);
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 941 / 1672;
-  padding: 0;
-  background: none;
-  border-radius: 0;
-  box-shadow: 0 8px 25px rgba(65,39,20,.25);
-}
-
-.arch-inner {
-  background: url("closed-doors.png")
-    center / 100% 100% no-repeat;
-  border: none;
-  border-radius: 0;
-  perspective: 1400px;
-}
-
-/* OPENED INVITATION */
-
-.reveal-content {
-  background: url("wedding-entrance.png")
-    center / 100% 100% no-repeat;
-  opacity: 0;
-  padding: 0;
-  transform: none;
-  transition: opacity .5s ease;
-}
-
-.reveal-content.visible {
-  opacity: 1;
-}
-
-.reveal-content > * {
-  display: none;
-}
-
-/* REALISTIC LEFT AND RIGHT DOOR PANELS */
-
-.doors {
-  position: absolute;
-  top: 12%;
-  left: 20%;
-  width: 60%;
-  height: 70%;
-  display: flex;
-  z-index: 3;
-  pointer-events: none;
-  transform-style: preserve-3d;
-}
-
-.door {
-  width: 50%;
-  height: 100%;
-  border: none;
-  box-shadow: none;
-  background-image: url("closed-doors.png");
-  background-size: 333.333% 142.857%;
-  background-repeat: no-repeat;
-  transition: transform 2s ease;
-  backface-visibility: hidden;
-}
-
-.door.left {
-  background-position: 28.571% 70.588%;
-  transform-origin: left center;
-}
-
-.door.right {
-  background-position: 71.429% 70.588%;
-  transform-origin: right center;
-}
-
-/* Hide old CSS decorations */
-
-.door > * {
-  display: none;
-}
-
-/* Opening animation */
-
-.doors.open .left {
-  transform: rotateY(-110deg);
-}
-
-.doors.open .right {
-  transform: rotateY(110deg);
-}
-
-.doors.open .door {
-  pointer-events: none;
-}
-
-/* Mobile screen */
-
-@media (max-height: 800px) {
-  .arch-frame {
-    width: min(85vw, 270px);
-  }
-}
 </style>
-
 </head>
 
 <body>
 
-<audio id="weddingMusic" src="wedding-music.mp3"
-       loop preload="auto"></audio>
+<audio id="weddingMusic" src="wedding-music.mp3" loop preload="auto"></audio>
 
 <button class="music-control" id="musicControl"
         aria-label="Mute music" title="Mute or unmute music">
@@ -877,64 +532,50 @@ footer {
   </div>
 
   <div class="arch-frame" id="doorArea">
-
     <div class="arch-inner">
 
       <div class="reveal-content" id="revealContent">
 
-        <!-- GANAPATHY OUTLINE -->
+        <div class="name-panel">
 
-        <svg class="ganapathy"
-             viewBox="0 0 120 120"
-             xmlns="http://www.w3.org/2000/svg"
-             fill="none"
-             stroke="#9b713d"
-             stroke-width="2.1"
-             stroke-linecap="round"
-             stroke-linejoin="round">
+          <svg class="ganapathy"
+               viewBox="0 0 120 120"
+               xmlns="http://www.w3.org/2000/svg"
+               fill="none"
+               stroke="#9b713d"
+               stroke-width="2.1"
+               stroke-linecap="round"
+               stroke-linejoin="round">
 
-          <path d="M43 31 L49 17 L60 25 L71 17 L77 31"/>
-          <path d="M43 31 Q60 38 77 31"/>
-          <path d="M48 25 L72 25"/>
+            <path d="M43 31 L49 17 L60 25 L71 17 L77 31"/>
+            <path d="M43 31 Q60 38 77 31"/>
+            <path d="M48 25 L72 25"/>
+            <path d="M44 39 C28 29 20 43 27 58 C31 66 39 65 45 57"/>
+            <path d="M76 39 C92 29 100 43 93 58 C89 66 81 65 75 57"/>
+            <path d="M43 35 Q60 27 77 35 Q84 52 73 64 Q60 76 47 64 Q36 52 43 35Z"/>
+            <path d="M48 47 Q53 43 57 47"/>
+            <path d="M63 47 Q67 43 72 47"/>
+            <path d="M59 53 C58 64 49 70 54 79 C59 88 73 82 69 73"/>
+            <path d="M60 57 Q65 64 62 70"/>
+            <path d="M47 59 L42 66"/>
+            <path d="M73 59 L78 66"/>
+            <path d="M43 72 Q30 78 31 94 Q60 105 89 94 Q90 78 77 72"/>
+            <path d="M43 76 Q60 88 77 76"/>
+            <path d="M38 78 Q24 73 19 85"/>
+            <path d="M82 78 Q96 73 101 85"/>
+            <path d="M19 85 Q24 91 31 87"/>
+            <path d="M101 85 Q96 91 89 87"/>
+            <path d="M25 99 Q60 109 95 99"/>
+            <path d="M35 105 Q60 112 85 105"/>
+            <circle cx="60" cy="12" r="2"/>
+          </svg>
 
-          <path d="M44 39 C28 29 20 43 27 58 C31 66 39 65 45 57"/>
-          <path d="M76 39 C92 29 100 43 93 58 C89 66 81 65 75 57"/>
+          <div class="couple-name">Devisree</div>
+          <div class="ampersand">&</div>
+          <div class="couple-name">Prem</div>
+          <div class="reveal-subtitle">WEDDING INVITATION</div>
 
-          <path d="M43 35 Q60 27 77 35 Q84 52 73 64 Q60 76 47 64 Q36 52 43 35Z"/>
-
-          <path d="M48 47 Q53 43 57 47"/>
-          <path d="M63 47 Q67 43 72 47"/>
-
-          <path d="M59 53 C58 64 49 70 54 79 C59 88 73 82 69 73"/>
-          <path d="M60 57 Q65 64 62 70"/>
-
-          <path d="M47 59 L42 66"/>
-          <path d="M73 59 L78 66"/>
-
-          <path d="M43 72 Q30 78 31 94 Q60 105 89 94 Q90 78 77 72"/>
-          <path d="M43 76 Q60 88 77 76"/>
-
-          <path d="M38 78 Q24 73 19 85"/>
-          <path d="M82 78 Q96 73 101 85"/>
-
-          <path d="M19 85 Q24 91 31 87"/>
-          <path d="M101 85 Q96 91 89 87"/>
-
-          <path d="M25 99 Q60 109 95 99"/>
-          <path d="M35 105 Q60 112 85 105"/>
-
-          <circle cx="60" cy="12" r="2"/>
-          <circle cx="33" cy="29" r="1.5"/>
-          <circle cx="87" cy="29" r="1.5"/>
-        </svg>
-
-        <div class="couple-name">Devisree</div>
-        <div class="ampersand">&</div>
-        <div class="couple-name">Prem</div>
-
-        <div class="reveal-subtitle">WEDDING INVITATION</div>
-
-        <!-- NILAVILAKKU LEFT -->
+        </div>
 
         <div class="lamp left-lamp">
           <div class="lamp-flame"></div>
@@ -943,8 +584,6 @@ footer {
           <div class="lamp-base"></div>
           <div class="lamp-foot"></div>
         </div>
-
-        <!-- NILAVILAKKU RIGHT -->
 
         <div class="lamp right-lamp">
           <div class="lamp-flame"></div>
@@ -956,26 +595,9 @@ footer {
 
       </div>
 
-      <!-- DOUBLE DOORS -->
-
       <div class="doors" id="doors">
-
-        <div class="door left">
-          <div class="carved-border"></div>
-          <div class="carving-top">❧ ❀ ❧</div>
-          <div class="carving-middle">❋</div>
-          <div class="carving-bottom">❦ ❦</div>
-          <div class="ring-holder"></div>
-        </div>
-
-        <div class="door right">
-          <div class="carved-border"></div>
-          <div class="carving-top">❧ ❀ ❧</div>
-          <div class="carving-middle">❋</div>
-          <div class="carving-bottom">❦ ❦</div>
-          <div class="ring-holder"></div>
-        </div>
-
+        <div class="door left" aria-label="Left wooden door"></div>
+        <div class="door right" aria-label="Right wooden door"></div>
       </div>
 
     </div>
@@ -992,7 +614,6 @@ footer {
 <section class="screen" id="couple">
 
   <p>TOGETHER WITH OUR FAMILIES</p>
-
   <div class="gold-line"></div>
 
   <div class="couple-name">Devisree</div>
@@ -1000,7 +621,6 @@ footer {
   <div class="couple-name">Prem</div>
 
   <div class="gold-line"></div>
-
   <p>Two hearts, one beautiful journey.</p>
 
 </section>
@@ -1010,7 +630,6 @@ footer {
 <section class="screen" id="date">
 
   <h2>Save the Date</h2>
-
   <p>Counting down to our special day</p>
 
   <div class="countdown">
@@ -1038,14 +657,11 @@ footer {
   </div>
 
   <div class="wedding-date">07 February 2027</div>
-
   <p>Sunday</p>
-
   <div class="gold-line"></div>
 
   <p class="wedding-time">
-    Muhurtham
-    <br>
+    Muhurtham<br>
     10:30 AM – 11:30 AM
   </p>
 
@@ -1056,21 +672,17 @@ footer {
 <section class="screen" id="venue">
 
   <h2>Wedding Venue</h2>
-
   <div class="gold-line"></div>
 
   <p class="venue-name">
-    Poornima Hall,
-    <br>
-    East Nada, Guruvayoor Temple,
-    <br>
+    Poornima Hall,<br>
+    East Nada, Guruvayoor Temple,<br>
     Thrissur, Kerala.
   </p>
 
   <a class="map-button"
      href="https://maps.app.goo.gl/CM7NKwYD4yjYzWrN9"
-     target="_blank"
-     rel="noopener">
+     target="_blank" rel="noopener">
     View Venue Location
   </a>
 
@@ -1081,37 +693,28 @@ footer {
 <section class="screen" id="rsvp">
 
   <h2>Be a Part of Our Celebration</h2>
-
   <div class="gold-line"></div>
 
   <div class="action-card">
-
     <h3>RSVP</h3>
-
     <p>Please let us know if you will be joining us.</p>
 
     <a class="form-button"
        href="https://forms.gle/y6YMUw168zRKmPzG8"
-       target="_blank"
-       rel="noopener">
+       target="_blank" rel="noopener">
       Confirm Your Attendance
     </a>
-
   </div>
 
   <div class="action-card">
-
     <h3>Send Your Wishes</h3>
-
     <p>Share your love and blessings with us.</p>
 
     <a class="form-button"
        href="https://forms.gle/6nK56z2WCn6ekTw4A"
-       target="_blank"
-       rel="noopener">
+       target="_blank" rel="noopener">
       Send Your Wishes
     </a>
-
   </div>
 
 </section>
@@ -1121,32 +724,25 @@ footer {
 <section class="screen" id="thankyou">
 
   <p>WITH LOVE & GRATITUDE</p>
-
   <div class="gold-line"></div>
 
   <h1 class="thankyou-title">Thank You</h1>
 
   <p>
-    Your presence, love and blessings
-    <br>
+    Your presence, love and blessings<br>
     mean the world to us.
   </p>
 
   <p style="margin-top:20px;">
-    We look forward to celebrating
-    <br>
+    We look forward to celebrating<br>
     this special day with you.
   </p>
 
   <div class="gold-line"></div>
 
-  <div class="thankyou-names">
-    Devisree & Prem
-  </div>
+  <div class="thankyou-names">Devisree & Prem</div>
 
-  <p style="margin-top:15px;">
-    07 February 2027
-  </p>
+  <p style="margin-top:15px;">07 February 2027</p>
 
 </section>
 
@@ -1185,8 +781,8 @@ doorArea.addEventListener("click", async () => {
 
   isOpen = !isOpen;
 
-  doors.classList.toggle("open",isOpen);
-  revealContent.classList.toggle("visible",isOpen);
+  doors.classList.toggle("open", isOpen);
+  revealContent.classList.toggle("visible", isOpen);
 
   if (isOpen) {
 
@@ -1205,9 +801,7 @@ doorArea.addEventListener("click", async () => {
     }
 
   } else {
-
     doorText.textContent = "Tap the doors to open";
-
   }
 
   updateMusicIcon();
@@ -1249,12 +843,10 @@ function updateCountdown() {
   const difference = weddingDate - now;
 
   if (difference <= 0) {
-
     document.getElementById("days").textContent = "00";
     document.getElementById("hours").textContent = "00";
     document.getElementById("minutes").textContent = "00";
     document.getElementById("seconds").textContent = "00";
-
     return;
   }
 
@@ -1282,7 +874,7 @@ function updateCountdown() {
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
 updateMusicIcon();
 
