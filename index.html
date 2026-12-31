@@ -676,6 +676,58 @@ footer {
     transition: none;
   }
 }
+  /* REALISTIC WEDDING ENTRANCE */
+
+.reveal-content {
+  background: #F7F0DF url("wedding-entrance.png")
+    center center / 100% 100% no-repeat;
+
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.5s ease;
+}
+
+.reveal-content.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Image already contains names, Ganapathy and lamps */
+.reveal-content > * {
+  display: none;
+}
+
+/* Realistic entrance frame */
+.arch-frame {
+  width: min(88vw, 370px);
+  height: min(64vh, 540px);
+  padding: 8px;
+  background: linear-gradient(
+    135deg, #e5cb91, #8a6336, #d6b578
+  );
+  box-shadow: 0 12px 30px rgba(65,39,20,.28);
+}
+
+/* Smooth double-door opening */
+.doors {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.door {
+  transition: transform 2s
+    cubic-bezier(.7,0,.2,1);
+}
+
+.doors.open .left {
+  transform: rotateY(-112deg);
+}
+
+.doors.open .right {
+  transform: rotateY(112deg);
+}
 </style>
 
 </head>
