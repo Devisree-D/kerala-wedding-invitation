@@ -509,6 +509,46 @@ footer {
     transition: none;
   }
 }
+  
+/* REMOVE DUPLICATE ENTRANCE CONTENT */
+
+.reveal-content .name-panel,
+.reveal-content .lamp {
+  display: none !important;
+}
+
+/* Show original opened artwork without overlays */
+
+.reveal-content {
+  background: url("wedding-entrance.png")
+    center center / 100% 100% no-repeat !important;
+  padding: 0 !important;
+  transform: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide door panels after opening */
+
+.doors.open .door {
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 2s ease,
+              opacity 0.3s ease 1.8s;
+}
+
+.doors:not(.open) .door {
+  opacity: 1;
+  transition: transform 2s ease,
+              opacity 0.2s ease;
+}
+
+/* Remove duplicate tap instruction */
+
+.door-instruction {
+  display: none;
+}
+
 </style>
 </head>
 
