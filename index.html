@@ -549,6 +549,45 @@ footer {
   display: none;
 }
 
+/* Show only the original opened artwork */
+#revealContent .name-panel,
+#revealContent .lamp {
+  display: none !important;
+}
+
+#revealContent {
+  background: url("wedding-entrance.png")
+    center center / 100% 100% no-repeat !important;
+  padding: 0 !important;
+  transform: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#revealContent.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Remove the duplicate instruction below the image */
+#doorText {
+  display: none !important;
+}
+
+/* Remove the closed artwork after opening */
+#doors.open {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease 1.8s;
+}
+
+#doors:not(.open) {
+  opacity: 1;
+  transition: none;
+}
+
 </style>
 </head>
 
